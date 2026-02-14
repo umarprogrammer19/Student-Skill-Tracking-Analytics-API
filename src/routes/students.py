@@ -33,8 +33,20 @@ def get_students():
 
 @router.get("/{student_id}", response_model=StudentResponse)
 def get_student(student_id: int):
+    
     for s in students:
         if s.id == student_id:
             return s
 
+    raise HTTPException(status_code=404, detail="Student not found")
+
+
+@router.delete("/{student_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_student(student_id: int):
+    
+    for index, s in enumerate(students):
+        if s.id == student_id:
+            students.pop(index)
+            return
+        
     raise HTTPException(status_code=404, detail="Student not found")
