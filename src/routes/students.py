@@ -2,6 +2,7 @@ from fastapi import APIRouter, HTTPException, status
 from src.schemas import StudentResponse, StudentCreate
 from src.database import students
 from src.models import Student
+from typing import List
 
 router = APIRouter()
 
@@ -23,3 +24,8 @@ def create_student(student_in: StudentCreate):
 
     students.append(new_student)
     return new_student
+
+
+@router.get("/", response_model=List[StudentResponse])
+def get_students():
+    return students
