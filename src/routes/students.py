@@ -29,3 +29,12 @@ def create_student(student_in: StudentCreate):
 @router.get("/", response_model=List[StudentResponse])
 def get_students():
     return students
+
+
+@router.get("/{student_id}", response_model=StudentResponse)
+def get_student(student_id: int):
+    for s in students:
+        if s.id == student_id:
+            return s
+
+    raise HTTPException(status_code=404, detail="Student not found")
