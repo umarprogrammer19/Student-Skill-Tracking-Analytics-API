@@ -1,0 +1,25 @@
+from fastapi import APIRouter, HTTPException, status
+from src.schemas import StudentResponse, StudentCreate
+from src.database import students
+from src.models import Student
+
+router = APIRouter()
+
+
+@router.post("/", response_model=StudentResponse, status_code=status.HTTP_201_CREATED)
+def create_student(student_in: StudentCreate):
+    for s in students:
+        if s.email == student_in.email:
+            raise HTTPException(status_code=400, detail="Email Already Registered")
+
+    new_id = 1 if not students else students[-1].id + 1
+
+    new_student = Student(
+        id=new_id,
+        name=student_in.name,
+        email=student_in.email,
+        age=student_in.age,
+    )
+
+    students.append(new_student)
+    return new_student
